@@ -7,6 +7,7 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t
 const lerp = (a, b, k) => a + (b - a) * k;
 const rg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
 const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false });
 renderer.setPixelRatio(1); renderer.setSize(RW, RH, false);
 const scene = new THREE.Scene();
@@ -67,6 +68,9 @@ function faceTex(skin, kind) {
     if (kind === 'happy') { px(g, 3, 7, K, 1, 1); px(g, 4, 6, K, 2, 1); px(g, 6, 7, K, 1, 1); px(g, 10, 7, K); px(g, 11, 6, K, 2, 1); px(g, 13, 7, K); px(g, 5, 10, K, 1, 1); px(g, 6, 11, K, 4, 1); px(g, 10, 10, K); px(g, 2, 9, col(0xe88a80), 2, 1); px(g, 12, 9, col(0xe88a80), 2, 1); }
     if (kind === 'meh') { px(g, 3, 6, K, 3, 2); px(g, 10, 6, K, 3, 2); px(g, 3, 6, col(base, .7), 3, 1); px(g, 10, 6, col(base, .7), 3, 1); px(g, 2, 4, K, 4, 1); px(g, 10, 5, K, 4, 1); px(g, 7, 11, K, 5, 1); }
     if (kind === 'shock') { px(g, 2, 5, Wt, 4, 4); px(g, 10, 5, Wt, 4, 4); px(g, 3, 6, K, 2, 2); px(g, 11, 6, K, 2, 2); px(g, 6, 10, K, 4, 4); px(g, 7, 11, col(0x8a2a28), 2, 2); px(g, 2, 3, K, 4, 1); px(g, 10, 3, K, 4, 1); }
+    if (kind === 'angry') { px(g, 3, 6, K, 3, 2); px(g, 10, 6, K, 3, 2); px(g, 2, 3, K, 2, 1); px(g, 4, 4, K, 2, 1); px(g, 12, 3, K, 2, 1); px(g, 10, 4, K, 2, 1); px(g, 5, 11, K, 6, 2); px(g, 6, 11, Wt, 4, 1); }
+    if (kind === 'stuffed') { px(g, 3, 6, K, 3, 3); px(g, 10, 6, K, 3, 3); px(g, 4, 6, Wt); px(g, 11, 6, Wt); px(g, 0, 9, col(base, .85), 4, 4); px(g, 12, 9, col(base, .85), 4, 4); px(g, 7, 11, K, 2, 1); px(g, 4, 12, col(0xf4ead8), 1, 1); px(g, 11, 13, col(0xd8a060), 1, 1); px(g, 9, 13, col(0xf4ead8), 1, 1); }
+    if (kind === 'zombie') { px(g, 3, 6, col(0xeeeecc), 3, 3); px(g, 10, 6, col(0xeeeecc), 3, 3); px(g, 4, 7, K); px(g, 11, 7, K); px(g, 3, 9, col(0x6a5a7a), 3, 1); px(g, 10, 9, col(0x6a5a7a), 3, 1); px(g, 5, 12, K, 6, 2); px(g, 6, 12, col(0x9a2a28), 3, 1); }
     if (kind === 'tired') { px(g, 3, 7, K, 3, 1); px(g, 10, 7, K, 3, 1); px(g, 3, 8, col(0x9a7a8a), 3, 1); px(g, 10, 8, col(0x9a7a8a), 3, 1); px(g, 6, 11, K, 4, 1); px(g, 5, 12, K, 1, 1); }
   }, false);
 }
@@ -87,7 +91,7 @@ function person(o) {
   if (o.zip) box(root, 0.02, 0.56, 0.02, lam({ color: 0x111111 }), 0, 1.2, 0.155);
   box(root, 0.12, 0.08, 0.12, mSkin, 0, 1.53, 0);
   const head = grp(root, 0, 1.56, 0); P.head = head;
-  P.faces = {}; for (const k of ['n', 'strain', 'happy', 'meh', 'shock', 'tired', 'sip']) P.faces[k] = ps1(new THREE.MeshLambertMaterial({ map: faceTex(skin, k), flatShading: true }));
+  P.faces = {}; for (const k of ['n', 'strain', 'happy', 'meh', 'shock', 'tired', 'sip', 'angry', 'stuffed', 'zombie']) P.faces[k] = ps1(new THREE.MeshLambertMaterial({ map: faceTex(skin, k), flatShading: true }));
   const hm = [mSkin, mSkin, mSkin, mSkin, P.faces.n, mSkin];
   P.face = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.3), hm); P.face.position.y = 0.17; head.add(P.face);
   P.setFace = (k) => { P.face.material[4] = P.faces[k] || P.faces.n; };
@@ -121,3 +125,14 @@ function captions(t) {
 }
 const $ = (id) => document.getElementById(id);
 function show(id, a, dy = 0, sc = 1) { const e = $(id); e.style.opacity = a; e.style.transform = `translate(-50%, ${dy}px) scale(${sc})`; }
+
+function setCam(p, l, fov = 55) { camera.position.set(...p); camera.lookAt(...l); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); } }
+const _v = new THREE.Vector3();
+function handPos(P, side = 'R') { P.g.updateMatrixWorld(true); P['hand' + side].getWorldPosition(_v); return _v.clone(); }
+function dog(parent, c = 0xc8904a) { const m = lam({ color: c }), d = lam({ color: 0x3a2414 }), D = grp(parent); D.body = box(D, .3, .26, .55, m, 0, .38, 0);
+  D.headG = grp(D, 0, .5, .3); box(D.headG, .24, .22, .24, m, 0, .05, .08); box(D.headG, .14, .1, .14, m, 0, 0, .24); box(D.headG, .05, .05, .04, d, 0, .03, .32);
+  for (const s of [-1, 1]) { const e = box(D.headG, .06, .12, .04, lam({ color: 0x8a5a2a }), s * .1, .2, .04); e.rotation.z = s * .3; box(D.headG, .03, .03, .02, d, s * .06, .1, .2); }
+  for (const [x, z] of [[-.1, .2], [.1, .2], [-.1, -.2], [.1, -.2]]) box(D, .07, .26, .07, m, x, .13, z);
+  D.tail = grp(D, 0, .47, -.27); box(D.tail, .04, .04, .2, m, 0, .02, -.1); return D; }
+function sparkleSet(n, c = 0xfff6c0) { const a = []; for (let i = 0; i < n; i++) { const p = box(scene, .03, .03, .03, basic({ color: c })); p.userData = { a: rnd() * 6.28, r: .3 + rnd() * .3, y: rnd(), s: .5 + rnd() }; p.visible = false; a.push(p); } return a; }
+function sparkle(arr, t, cx, cy, cz, sc = 1) { arr.forEach(p => { p.visible = true; const a = p.userData.a + t * p.userData.s; p.position.set(cx + Math.cos(a) * p.userData.r * sc, cy + p.userData.y * sc + Math.sin(t * 3 + a) * .04, cz + Math.sin(a) * p.userData.r * sc); p.scale.setScalar((.5 + .5 * Math.sin(t * 8 + a * 3)) * sc); }); }
