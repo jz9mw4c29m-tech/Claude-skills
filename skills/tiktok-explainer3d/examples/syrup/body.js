@@ -102,13 +102,13 @@ function renderAt(t) {
     keyAt(30); fillL.intensity = 4; fillL.position.set(30, 1.5, 1.5); rimL.intensity = 6; rimL.position.set(30, 1.3, -1.6);
     const at = [28.76, 29.36, 29.92, 30.68]; line.forEach((b, i) => { const a = eo(k(at[i] - .15, at[i] + .2)); b.visible = a > 0; b.scale.setScalar(Math.max(.001, a)); b.position.y = (1 - a) * .3; b.rotation.y = Math.sin(t + i) * .3; });
     backRow.forEach((b, i) => { const a = eo(k(31.28 + i * .06, 31.6 + i * .06)); b.visible = a > 0; b.scale.setScalar(Math.max(.001, a * .9)); });
-    const c = eio(k(28.7, 32.1)); setCam([30 + lerp(-.3, .3, c), lerp(1.2, 1.35, c), lerp(3.7, 4.0, c)], [30, .45, -.2], 40);
+    const c = eio(k(28.7, 32.1)); setCam([30 + lerp(-.12, .12, c), lerp(1.2, 1.35, c), lerp(4.1, 4.4, c)], [30, .45, -.2], 42);
   }
   camera.updateMatrixWorld(); renderer.render(scene, camera);
   const pop = (a) => eo(rg(t, a, a + .25)); const P = (id, a, b) => show(id, t > a && t < b ? pop(a) : 0, 0, .8 + .2 * pop(a));
   P('tgest', 4.88, 7.8); P('tsmu', 8.52, 9.6); P('trow', 12.72, 14.6); P('tmal', 16.72, 17.9); P('t0', 19.12, 20.0); P('t420', 22.28, 26.0); P('tzero', 24.08, 26.0); P('tnis', 24.88, 26.0); P('tinn', 31.28, 32.1);
   callout('cSyr', t > 7.4 && t < 9.6 ? rg(t, 7.4, 7.9) : 0, new THREE.Vector3(.1, .04, .1), 170, -280);
-  callout('cCz', t > 11.2 && t < 13.6 ? rg(t, 11.2, 11.7) : 0, parts[5].position.clone(), 160, -300);
+  callout('cCz', t > 11.2 && t < 13.6 ? rg(t, 11.2, 11.7) : 0, parts[5].position.clone(), -200, -300);
   callout('cWo', t > 26.2 && t < 28.7 ? rg(t, 26.2, 26.6) : 0, new THREE.Vector3(19.55, .2, 0), -10, -300);
   callout('cHe', t > 26.7 && t < 28.7 ? rg(t, 26.7, 27.1) : 0, new THREE.Vector3(19.85, .13, 0), 0, -420);
   callout('cOw', t > 27.3 && t < 28.7 ? rg(t, 27.3, 27.7) : 0, new THREE.Vector3(20.15, .1, 0), 0, -300);
