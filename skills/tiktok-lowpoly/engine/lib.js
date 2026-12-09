@@ -58,7 +58,7 @@ function grp(parent, x = 0, y = 0, z = 0) { const g = new THREE.Group(); g.posit
 // ---- faces
 function faceTex(skin, kind) {
   return tex(16, 16, (g) => {
-    let base = skin; if (kind === 'strain') base = 0xe07a6a;
+    let base = skin; if (kind === 'strain') base = 0xe07a6a; if (kind === 'sour') base = 0xd8cc88;
     noise(g, 0, 0, 16, 16, base, .03);
     const K = '#1a1210', Wt = '#ffffff';
     if (kind === 'n' || kind === 'sip') { px(g, 3, 6, K, 3, 3); px(g, 10, 6, K, 3, 3); px(g, 4, 6, Wt); px(g, 11, 6, Wt); px(g, 3, 4, col(0x3a2418), 3, 1); px(g, 10, 4, col(0x3a2418), 3, 1); }
@@ -71,6 +71,7 @@ function faceTex(skin, kind) {
     if (kind === 'angry') { px(g, 3, 6, K, 3, 2); px(g, 10, 6, K, 3, 2); px(g, 2, 3, K, 2, 1); px(g, 4, 4, K, 2, 1); px(g, 12, 3, K, 2, 1); px(g, 10, 4, K, 2, 1); px(g, 5, 11, K, 6, 2); px(g, 6, 11, Wt, 4, 1); }
     if (kind === 'stuffed') { px(g, 3, 6, K, 3, 3); px(g, 10, 6, K, 3, 3); px(g, 4, 6, Wt); px(g, 11, 6, Wt); px(g, 0, 9, col(base, .85), 4, 4); px(g, 12, 9, col(base, .85), 4, 4); px(g, 7, 11, K, 2, 1); px(g, 4, 12, col(0xf4ead8), 1, 1); px(g, 11, 13, col(0xd8a060), 1, 1); px(g, 9, 13, col(0xf4ead8), 1, 1); }
     if (kind === 'zombie') { px(g, 3, 6, col(0xeeeecc), 3, 3); px(g, 10, 6, col(0xeeeecc), 3, 3); px(g, 4, 7, K); px(g, 11, 7, K); px(g, 3, 9, col(0x6a5a7a), 3, 1); px(g, 10, 9, col(0x6a5a7a), 3, 1); px(g, 5, 12, K, 6, 2); px(g, 6, 12, col(0x9a2a28), 3, 1); }
+    if (kind === 'sour') { px(g, 2, 5, K, 1, 1); px(g, 3, 6, K, 2, 1); px(g, 2, 7, K, 1, 1); px(g, 13, 5, K, 1, 1); px(g, 11, 6, K, 2, 1); px(g, 13, 7, K, 1, 1); px(g, 2, 3, K, 4, 1); px(g, 10, 3, K, 4, 1); px(g, 7, 10, K, 2, 3); px(g, 6, 11, K, 1, 1); px(g, 9, 11, K, 1, 1); px(g, 1, 9, col(0x9ac840), 3, 2); px(g, 12, 9, col(0x9ac840), 3, 2); px(g, 4, 9, col(base, .8), 1, 3); px(g, 11, 9, col(base, .8), 1, 3); }
     if (kind === 'tired') { px(g, 3, 7, K, 3, 1); px(g, 10, 7, K, 3, 1); px(g, 3, 8, col(0x9a7a8a), 3, 1); px(g, 10, 8, col(0x9a7a8a), 3, 1); px(g, 6, 11, K, 4, 1); px(g, 5, 12, K, 1, 1); }
   }, false);
 }
@@ -91,7 +92,7 @@ function person(o) {
   if (o.zip) box(root, 0.02, 0.56, 0.02, lam({ color: 0x111111 }), 0, 1.2, 0.155);
   box(root, 0.12, 0.08, 0.12, mSkin, 0, 1.53, 0);
   const head = grp(root, 0, 1.56, 0); P.head = head;
-  P.faces = {}; for (const k of ['n', 'strain', 'happy', 'meh', 'shock', 'tired', 'sip', 'angry', 'stuffed', 'zombie']) P.faces[k] = ps1(new THREE.MeshLambertMaterial({ map: faceTex(skin, k), flatShading: true }));
+  P.faces = {}; for (const k of ['n', 'strain', 'happy', 'meh', 'shock', 'tired', 'sip', 'angry', 'stuffed', 'zombie', 'sour']) P.faces[k] = ps1(new THREE.MeshLambertMaterial({ map: faceTex(skin, k), flatShading: true }));
   const hm = [mSkin, mSkin, mSkin, mSkin, P.faces.n, mSkin];
   P.face = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.3), hm); P.face.position.y = 0.17; head.add(P.face);
   P.setFace = (k) => { P.face.material[4] = P.faces[k] || P.faces.n; };

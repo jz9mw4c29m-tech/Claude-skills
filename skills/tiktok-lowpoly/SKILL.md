@@ -34,7 +34,7 @@ Renderer: `low-poly/build.py` z paczki **claude-animation-skills** (zip od użyt
 Ten skill dodaje:
 - `engine/lib.js`: shader PS1 (snap wierzchołków + dither Bayer 4x4), `lam`/`basic`, tekstury rysowane w kodzie (`tex`, `noise`, `ptext` z progowaniem alfy = ostry piksel-tekst), `box`/`cyl`/`grp`, **`person()`**: postać z boxów z biodrami/kolanami/barkami/łokciami/dłońmi i teksturowymi minami (`n, strain, happy, meh, shock, tired, sip`), opcje `tank, wide, cap, beanie, scarf, beard, gloves, zip, sleeveShort`, `sit()`, `resetPose()`, `captions()`, `show()`.
 - `engine/mk.py`: składa `scene.html` (render 360x640 → 1080x1920 pixelated, czcionki base64, zdjęcie produktu base64, napisy z grupowaniem słów) + `spec.lowpoly.json` (`hold = total - 4.8`).
-- `examples/kreatyna`, `examples/kubek`, `examples/poucher`, `examples/drops`, `examples/protein`, `examples/syrup`: pełne `body.js` + `over.html` jako wzór. Nowsze przykłady mają cienie (`renderer.shadowMap`, światło z `castShadow`, `scene.traverse` ustawiający cast/receive) i miny `angry`, `stuffed`, `zombie`.
+- `examples/kreatyna`, `examples/kubek`, `examples/poucher`, `examples/drops`, `examples/protein`, `examples/syrup`: pełne `body.js` + `over.html` jako wzór. Nowsze przykłady mają cienie (`renderer.shadowMap`, światło z `castShadow`, `scene.traverse` ustawiający cast/receive) i miny `angry`, `stuffed`, `zombie`, `sour` (kwaśna mina). `examples/zelki_zmywanie` pokazuje trzymanie przedmiotu w dłoni (`armK`, `holdAt`) i ujęcie, które dojeżdża do trzymanego przedmiotu (`camMix`).
 - Gładki, nie-pikselowy wariant tego samego produktu: skill `tiktok-explainer3d`.
 
 ### Kroki
