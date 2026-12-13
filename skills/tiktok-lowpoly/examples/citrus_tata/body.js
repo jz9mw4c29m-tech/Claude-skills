@@ -163,7 +163,7 @@ function renderAt(t) {
     stand(son, RX - .15, .1, .25); son.setFace('happy'); stand(tata, RX + .95, .1, -.6); tata.setFace(t > 35.9 ? 'happy' : 'n');
     tin1.visible = tin2.visible = true; tin1.position.set(x1, .77, -.5); tin2.position.set(x2, .77, -.5);
     const cp = k(32.9, 33.4); coin.visible = t > 32.85 && t < 35.0; coin.scale.setScalar(1.4); coin.position.set((x1 + x2) / 2, lerp(1.8, 1.2, cp * cp) + (cp >= 1 ? Math.abs(Math.sin((t - 33.4) * 7)) * .04 * Math.max(0, 1 - (t - 33.4)) : 0), -.25); coin.rotation.y = Math.sin(t * 2) * .4;
-    if (t > 34.95) { chestHold(son, eo(k(34.95, 35.3))); if (t > 35.25) { holdObj(tin1, son, .0, .1); } }
+    if (t > 34.95) { chestHold(son, eo(k(34.95, 35.3))); if (t > 35.25) { holdObj(tin1, son, -.24, .16); tin1.rotation.set(.5, 0, 0); } }
     if (t > 35.95) { const r = k(36.5, 37.6); chestHold(tata, 1); if (t < 36.3) { tata.g.position.x = lerp(RX + .95, RX + .7, eo(k(35.95, 36.3))); } else tata.g.position.x = RX + .7 + r * r * 2.2; tata.g.rotation.y = t > 36.5 ? 1.57 : -.6;
       tata.hipL.rotation.x = t > 36.5 ? Math.sin(t * 18) * .7 : 0; tata.hipR.rotation.x = -tata.hipL.rotation.x; if (t > 36.2) holdObj(tin2, tata, .0, .0);
       if (t > 36.5) dust.forEach((d, i) => { const ph = (t * 2 + d.userData.o) % 1; d.visible = true; d.position.set(tata.g.position.x - .2 - ph * .5, .08 + ph * .15, .1 + Math.sin(i) * .1); d.scale.setScalar(1 - ph); });
